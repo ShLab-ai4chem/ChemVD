@@ -1,0 +1,126 @@
+# Default public training configuration. Override paths with command-line flags.
+base:
+  seed: 42
+  output_dir: outputs
+  logging_dir: logs
+  # These values reproduce the released ChemVD-8B-Full checkpoints (Llama-3.1-8B
+  # backbone + DRFP reaction encoder + Morgan reagent encoder). With the full
+  # training set (~98k reactions) one epoch is ~409 optimizer steps, i.e. 2454
+  # total steps over 6 epochs.
+  trainer_args:
+    learning_rate: 1.0e-4
+    weight_decay: 0.01
+    lr_scheduler_type: cosine
+    # `warmup_ratio` is removed in Transformers 5.x and a float
+    # `warmup_steps` is not supported by 4.x, so warmup is given as an integer:
+    # 245 steps = 10% of the 2454 total steps.
+    warmup_steps: 245
+    num_train_epochs: 6
+    per_device_train_batch_size: 80
+    per_device_eval_batch_size: 80
+    gradient_accumulation_steps: 3
+    bf16: true
+    tf32: true
+    eval_strategy: steps
+    eval_steps: 200
+    save_strategy: steps
+    save_steps: 200
+    logging_steps: 20
+    save_total_limit: 1
+    load_best_model_at_end: true
+    metric_for_best_model: reagent_mrr_given_true_category
+    greater_is_better: true
+    remove_unused_columns: false
+    dataloader_num_workers: 8
+    dataloader_pin_memory: true
+    dataloader_persistent_workers: true
+    ddp_find_unused_parameters: false
+    do_train: true
+    do_eval: true
+
+dataset:
+  dataset_name: ChemVD
+  train_dataset_path_dir: data/train
+  eval_dataset_path: data/eval/data_0000.jsonl
+  sufix: .jsonl
+  merge_category: true
+  strict_unknown_category: false
+  train_eval_rate: 0.9
+  categories_path: candidates/categories/categories.json
+
+model:
+  # Backbone for the condition text streams. This repository is gated on
+  # Hugging Face: accept the license at
+  # https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct and authenticate with
+  # `huggingface-cli login` before downloading. A smaller public backbone may be
+  # substituted here for quick checks.
+  model_path: meta-llama/Llama-3.1-8B-Instruct
+  backbone_type: llm
+  trust_remote_code: false
+  reaction_encoder_type: drfp
+  # Required only when reaction_encoder_type is rxnfp; point it at a local
+  # RXNFP BERT directory.
+  # rxnfp_model_path: models/rxnfp
+  drfp_fingerprint_size: 2048
+  drfp_radius: 3
+  reagent_encoder_type: morgan
+  morgan_fingerprint_size: 2048
+  morgan_radius: 2
+  morgan_include_chirality: true
+  pooling_type: last
+  embedding_dim: 256
+  projection_hidden_dim: 768
+  projection_hidden_layers: 1
+  fusion_hidden_dim: 256
+  fusion_hidden_layers: 1
+  tau_cat: 0.07
+  tau_reag: 0.07
+  lambda_cat: 0.3
+  lambda_reag: 4.0
+  category_reweighting_strategy: effective_num
+  category_reweighting_beta: 0.999
+  reagent_reweighting_strategy: none
+  reagent_reweighting_beta: 0.9999
+  reagent_reweight_with_category: false
+  reweighting_max_factor: 10.0
+  reagent_coverage_gamma: 1.0
+  use_explicit_negative_loss: true
+  lambda_explicit_neg: 1.0
+  explicit_negative_margin: 0.2
+  use_yield_weighting: true
+  use_low_yield_negative_loss: true
+  low_yield_threshold: 0.2
+  high_yield_threshold: 0.7
+  yield_positive_weight_max: 2.0
+  lambda_low_yield_neg: 0.2
+  low_yield_score_margin: 0.0
+  # Masked presence supervision is off by default; the weights below apply only
+  # when `use_presence_loss` is enabled.
+  use_presence_loss: false
+  lambda_presence: 0.2
+  presence_temperature: 1.0
+  presence_reagent_weight: 1.0
+  # Defaults for direct `hierarchical_predict` calls; training does not use them.
+  topk_categories: 3
+  topk_reagents_per_category: 20
+  category_threshold: 0.0
+  reaction_max_length: 512
+  category_max_length: 256
+  reagent_max_length: 256
+  max_negative_reagents_per_category: 128
+  hard_negative_ratio: 0.5
+  share_encoder_weights: false
+  freeze_encoders: true
+  enable_category_embedding_cache: true
+  tokenizer_kwargs:
+    padding: true
+    truncation: true
+    return_tensors: pt
+
+retriever_eval:
+  filter_low_yield_positives: true
+  report_low_yield_filtered_metrics: true
+  candidate_pool_k: 200
+  reagent_hit_topk: 20
+  category_topks: [2, 3]
+  reagent_topks: [15, 20, 25]

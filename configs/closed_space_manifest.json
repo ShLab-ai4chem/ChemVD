@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "description": "Closed-space evaluation manifest for Suzuki datasets with catalyst-only negative perturbations.",
+    "schema": "reaction_types.<reaction_key>.defaults defines file names and column roles; reaction_types.<reaction_key>.datasets lists concrete CSV folders."
+  },
+  "defaults": {
+    "exclude_cols": [
+      "is_explicit_negative",
+      "is_unmeasured",
+      "negative_dimensions",
+      "negative_reagents"
+    ],
+    "target_columns": [
+      "Yield"
+    ]
+  },
+  "reaction_types": {
+    "suzuki": {
+      "type": "Suzuki Coupling",
+      "defaults": {
+        "smiles_file": "reaction_dataset_smiles.csv",
+        "names_maps_file": "names_maps.json",
+        "identity_columns": [
+          "Reactant1",
+          "Reactant2",
+          "Product"
+        ]
+      },
+      "datasets": {
+        "sub-1": {
+          "path": "data/closed_spaces/suzuki_sub_1",
+          "name": "Suzuki Catalyst-only Sub 1"
+        },
+        "sub-2": {
+          "path": "data/closed_spaces/suzuki_sub_2",
+          "name": "Suzuki Catalyst-only Sub 2"
+        },
+        "sub-3": {
+          "path": "data/closed_spaces/suzuki_sub_3",
+          "name": "Suzuki Catalyst-only Sub 3"
+        },
+        "sub-4": {
+          "path": "data/closed_spaces/suzuki_sub_4",
+          "name": "Suzuki Catalyst-only Sub 4"
+        },
+        "sub-5": {
+          "path": "data/closed_spaces/suzuki_sub_5",
+          "name": "Suzuki Catalyst-only Sub 5"
+        },
+        "sub-6": {
+          "path": "data/closed_spaces/suzuki_sub_6",
+          "name": "Suzuki Catalyst-only Sub 6"
+        },
+        "sub-7": {
+          "path": "data/closed_spaces/suzuki_sub_7",
+          "name": "Suzuki Catalyst-only Sub 7"
+        },
+        "sub-8": {
+          "path": "data/closed_spaces/suzuki_sub_8",
+          "name": "Suzuki Catalyst-only Sub 8"
+        },
+        "sub-9": {
+          "path": "data/closed_spaces/suzuki_sub_9",
+          "name": "Suzuki Catalyst-only Sub 9"
+        },
+        "sub-10": {
+          "path": "data/closed_spaces/suzuki_sub_10",
+          "name": "Suzuki Catalyst-only Sub 10"
+        },
+        "sub-11": {
+          "path": "data/closed_spaces/suzuki_sub_11",
+          "name": "Suzuki Catalyst-only Sub 11"
+        },
+        "sub-12": {
+          "path": "data/closed_spaces/suzuki_sub_12",
+          "name": "Suzuki Catalyst-only Sub 12"
+        },
+        "sub-13": {
+          "path": "data/closed_spaces/suzuki_sub_13",
+          "name": "Suzuki Catalyst-only Sub 13"
+        },
+        "sub-14": {
+          "path": "data/closed_spaces/suzuki_sub_14",
+          "name": "Suzuki Catalyst-only Sub 14"
+        },
+        "sub-15": {
+          "path": "data/closed_spaces/suzuki_sub_15",
+          "name": "Suzuki Catalyst-only Sub 15"
+        }
+      }
+    }
+  }
+}

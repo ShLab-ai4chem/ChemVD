@@ -1,0 +1,39 @@
+# Closed-space CSV evaluation: rank every reagent observed in each CSV dataset
+# under its given (ground-truth) category, truncate to a budget, and report
+# subspace quality metrics. Run:
+#   python evaluate_closed_csv_space.py --info-json configs/closed_space_manifest.json \
+#     --weights-path <checkpoint>
+model:
+  active_arch: "hierarchical"
+  configs:
+    hierarchical:
+      # Legacy fallback only: checkpoints trained by this repository carry
+      # model_config.json and restore their architecture from it.
+      model_config_path: "configs/hierarchical_condition_retriever.yaml"
+      # weights_path: "outputs/ChemVD/<backbone>/hierarchical_condition_retriever/seed-<n>/checkpoint-<step>"
+
+dataset:
+  categories_path: "candidates/categories/categories.json"
+
+manual_csv_eval:
+  # Manifest listing every closed-space CSV dataset (id, path, file roles).
+  info_json_path: "configs/closed_space_manifest.json"
+  output_dir: "outputs/eval_report/manual_csv_closed_space"
+  # Relative output_json paths are written under output_dir (or --output-dir).
+  output_json: final.json
+  # Require every non-target SMILES in smiles_file to have a names_maps_file entry.
+  strict_names_map: true
+  # strict_single errors when a dataset contains more than one unique reaction;
+  # split evaluates each reaction group separately.
+  reaction_grouping: "strict_single"
+  closed_space:
+    output_dir: "outputs/eval_report/manual_csv_closed_space"
+    output_json: final.json
+    # Keep the ground-truth category; truncate each category's reagent ranking
+    # to these fractions of its observed candidates.
+    reagent_budget_multipliers: [0.1, 0.2, 0.5, 0.8]
+    # Combinations strictly above this normalized yield count as high-yield.
+    high_yield_threshold: 0.7
+
+eval:
+  device: null  # null picks CUDA when available; use "cpu" to force CPU.

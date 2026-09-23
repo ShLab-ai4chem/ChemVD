@@ -1,0 +1,13 @@
+[PAD]
+[UNK]
+[SEP]
+[MASK]
+C
+O
+Br
+>>
+=
+(
+)
+.
+[CLS]

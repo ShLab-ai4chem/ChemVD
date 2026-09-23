@@ -1,0 +1,62 @@
+{
+    "ligand": {
+        "inclusion": "Molecules that coordinate with the metal center (e.g., phosphines like PPh₃, PCy₃; amines; NHCs).",
+        "notes": "Exclude: Inorganic salts or solvents used only as bases."
+    },
+    "catalyst": {
+        "inclusion": "Reagents providing the metal center (e.g., Pd(OAc)₂, Pd₂(dba)₃, Pd(PPh₃)₄).",
+        "notes": "Exclude: Ligands that do not contain a metal atom."
+    },
+    "base": {
+        "inclusion": "Reagents used to activate boronic acids or neutralize acids (e.g., K₂CO₃, Na₂CO₃, Cs₂CO₃, K₃PO₄).",
+        "notes": "Note: Some silver salts (like Ag₂O) act as both base and promoter; prioritize Base."
+    },
+    "acid": {
+        "inclusion": "Acidic substances added to the reaction (rare; e.g., for pH adjustment or deprotection).",
+        "notes": "Exclude: Boronic acids should be categorized as Boronate Reagent."
+    },
+    "solvent": {
+        "inclusion": "The reaction medium (e.g., DMF, DMSO, toluene, MeOH, H₂O).",
+        "notes": "Note: If added in trace amounts (not the primary medium), consider Additive."
+    },
+    "substrate": {
+        "inclusion": "Typically the organic halide or its equivalent (e.g., Ar-Br, Ar-I, Ar-OTf).",
+        "notes": "Exclude: The organoboron coupling partner (categorize as Boronate Reagent)."
+    },
+    "electrophile": {
+        "inclusion": "The electrophilic partner in the coupling, usually identical to the Substrate.",
+        "notes": "Note: In Suzuki contexts, this is often redundant if Substrate is selected."
+    },
+    "nucleophile": {
+        "inclusion": "The nucleophilic partner, typically the activated boronate species.",
+        "notes": "Note: Prioritize categorization as Boronate Reagent."
+    },
+    "halogenating_agent": {
+        "inclusion": "Reagents used to introduce a halogen atom into a molecule (e.g., NBS, NCS, I₂).",
+        "notes": "STRICT EXCLUSION: Metal halides (e.g., PdCl₂, CuI, NiBr₂, FeCl₃). They do not halogenate the product."
+    },
+    "oxidant": {
+        "inclusion": "Reagents used to oxidize the metal center or byproducts (e.g., O₂, Cu(OAc)₂, benzoquinone).",
+        "notes": "Note: Silver salts are oxidants only when facilitating Pd⁰ to Pd²⁺ conversion."
+    },
+    "reductant": {
+        "inclusion": "Reagents used to reduce the metal center (e.g., Pd²⁺ to Pd⁰), such as hydrazine or formic acid.",
+        "notes": "Note: Excess phosphine ligands may act as reductants but prioritize Ligand."
+    },
+    "additive": {
+        "inclusion": "Auxiliary salts or substances that do not fit other categories, such as TBAB, TBAI, 18-crown-6, or molecular sieves.",
+        "notes": "CORE LOGIC: Inorganic salts (non-basic) like NaCl or KF belong here, NOT under halogenating agents."
+    },
+    "atmosphere": {
+        "inclusion": "The gaseous environment (e.g., N₂, Ar, O₂).",
+        "notes": "Exclude: Vapors originating from the solvent."
+    },
+    "functionalizing_agent": {
+        "inclusion": "Reagents used to introduce specific functional groups (non-core coupling).",
+        "notes": "Exclude: Standard coupling partners."
+    },
+    "boronate_reagent": {
+        "inclusion": "All organoboron species, such as boronic acids, pinacol boronates, or BF₄⁻ salts.",
+        "notes": "Note: This is the hallmark of Suzuki coupling; it must be categorized independently."
+    }
+}

@@ -1,0 +1,14 @@
+# Fixed-label category inference evaluation for Suzuki and Buchwald reactions.
+# The model architecture and encoder settings are restored from model_config.json
+# next to each checkpoint, so any checkpoint of this repository can be evaluated
+# directly. See docs/eval_category_fixed_label.md for the metric definitions.
+
+datasets:
+  Suzuki: "data/eval/category_fixed_label/Suzuki_lt_0-9.jsonl"
+  Buchwald: "data/eval/category_fixed_label/Buchwald_raw.jsonl"
+
+device: null  # null picks CUDA when available; use "cpu" to force CPU.
+batch_size: 128
+top_k: 5
+max_samples_per_type: null
+output_root: "outputs/eval_report/category_fixed_label"

@@ -1,0 +1,25 @@
+# Reagent-level seen/unseen retrieval evaluation.
+# Run: python evaluate_reagent_splits.py --config configs/reagent_split_eval.yaml \
+#         --weights-path <checkpoint> --yield-weighted-metrics
+dataset:
+  path: "data/eval/reagent_seen_unseen"
+  categories_path: "candidates/categories/categories.json"
+  reagent_splits: [seen, unseen]
+  skip_empty_splits: false
+
+# The model architecture is restored from model_config.json saved beside the
+# weights during training. Only legacy checkpoints without that file need the
+# fallback below.
+# model:
+#   fallback_config_path: "configs/hierarchical_condition_retriever.yaml"
+
+eval:
+  device: null  # null picks CUDA when available; use "cpu" to force CPU.
+  # Reports both plain metrics and yield_weighted_* metrics, reading queries
+  # from queries_with_yield/ instead of queries/.
+  yield_weighted_metrics: true
+  reaction_batch_size: 256
+  topks: [1, 3, 5, 10, 20]
+  prediction_topk: 20
+  output_json: "outputs/reagent_seen_unseen/metrics.json"
+  predictions_jsonl: "outputs/reagent_seen_unseen/predictions.jsonl"
